@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="FRAMECORP STUDIO — Fotografia, produção e edição de vídeo e gestão de redes sociais. Conteúdo para marcas, criadores e influenciadores. Mais de 800 mil visualizações alcançadas." />
+    <link rel="icon" href="data:," />
+    <title>FRAMECORP STUDIO — Fotografia, Vídeo &amp; Redes Sociais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#050507;
+        --bg2:#0a0a0e;
+        --panel:#0e0e13;
+        --line:rgba(255,255,255,.10);
+        --text:#f5f5f7;
+        --muted:#a8a8b4;
+        --cyan:#00e5ff;
+        --magenta:#ff2ec4;
+        --cyan-dim:rgba(0,229,255,.14);
+        --magenta-dim:rgba(255,46,196,.14);
+        --radius:18px;
+        --bottom-padding:0px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:17px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      ::selection{background:var(--magenta);color:#fff}
+      a{color:inherit}
+      img{max-width:100%;display:block}
+      .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+      @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+      .display{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+
+      /* ---------- Header ---------- */
+      header{
+        position:fixed;inset:0 0 auto 0;z-index:60;
+        transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+        border-bottom:1px solid transparent;
+      }
+      header.scrolled{background:rgba(5,5,7,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+      .header-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+      .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.18)}
+      .brand-name{font-family:"Anton",Impact,sans-serif;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+      .brand-name small{display:block;font-family:"Archivo",sans-serif;font-weight:700;font-size:.58rem;letter-spacing:.42em;color:var(--cyan);margin-top:3px}
+      nav.main{margin-left:auto;display:flex;align-items:center;gap:6px}
+      nav.main a.link{
+        text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);
+        padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;
+      }
+      nav.main a.link:hover{color:var(--text)}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        text-decoration:none;font-weight:800;letter-spacing:.02em;
+        border-radius:999px;min-height:48px;padding:12px 24px;font-size:.98rem;
+        transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+        white-space:nowrap;
+      }
+      .btn-primary{
+        background:linear-gradient(92deg,var(--cyan) 0%,#7b5cff 52%,var(--magenta) 100%);
+        color:#fff;box-shadow:0 8px 30px rgba(255,46,196,.28);
+      }
+      .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(0,229,255,.30)}
+      .btn-ghost{border:1px solid rgba(255,255,255,.28);color:var(--text);background:rgba(255,255,255,.03)}
+      .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+      header .btn{min-height:44px;padding:10px 20px;font-size:.92rem;margin-left:10px}
+      @media (max-width:860px){nav.main a.link{display:none}}
+      @media (max-width:480px){header .btn{padding:10px 14px;font-size:.85rem}.brand-name{font-size:1rem}}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        position:relative;
+        padding:158px 0 0;
+        background:
+          radial-gradient(900px 480px at 12% -6%,rgba(0,229,255,.16),transparent 62%),
+          radial-gradient(900px 520px at 92% 4%,rgba(255,46,196,.15),transparent 62%),
+          linear-gradient(180deg,#07070b 0%,var(--bg) 78%);
+        overflow:hidden;
+      }
+      .hero::after{
+        content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+        background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+        background-size:72px 72px;
+        mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%);
+        -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 75%);
+      }
+      .hero-in{position:relative;z-index:2}
+      .hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:26px}
+      .rec{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+      .rec i{width:11px;height:11px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 0 rgba(255,59,48,.55);animation:pulse 2s infinite}
+      @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.5)}70%{box-shadow:0 0 0 10px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+      .hero-loc{font-weight:700;font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+      .hero-loc b{color:var(--cyan);font-weight:700}
+      h1.hero-title{
+        margin:0;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;
+        font-size:clamp(4.2rem,15.5vw,12.5rem);line-height:.88;letter-spacing:.005em;
+      }
+      h1.hero-title .row{display:block}
+      h1.hero-title .fill{color:var(--text)}
+      h1.hero-title .stroke{
+        color:transparent;
+        -webkit-text-stroke:2.5px var(--text);
+      }
+      h1.hero-title .grad{
+        background:linear-gradient(90deg,var(--cyan) 0%,#7b5cff 48%,var(--magenta) 100%);
+        -webkit-background-clip:text;background-clip:text;color:transparent;
+      }
+      .hero-sub{
+        margin:30px 0 0;max-width:640px;font-size:clamp(1.05rem,2.2vw,1.3rem);color:#d7d7de;font-weight:500;
+      }
+      .hero-sub strong{color:#fff}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+      .hero-ctas .btn{min-height:54px;padding:14px 30px;font-size:1.02rem}
+      .hero-proof{
+        display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;color:var(--muted);font-size:.95rem;font-weight:600;
+      }
+      .hero-proof .stars{color:var(--cyan);letter-spacing:.14em;font-size:.8rem;font-weight:800;text-transform:uppercase}
+      .hero-proof b{color:#fff}
+
+      /* ---------- Ticker ---------- */
+      .ticker{
+        margin-top:64px;border-block:1px solid var(--line);
+        background:linear-gradient(90deg,rgba(0,229,255,.07),rgba(255,46,196,.07));
+        overflow:hidden;position:relative;z-index:2;
+      }
+      .ticker-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+      .ticker:hover .ticker-track{animation-play-state:paused}
+      .ticker-track span{
+        font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;
+        font-size:clamp(1.3rem,3.4vw,2rem);padding:16px 0;white-space:nowrap;color:var(--text);
+      }
+      .ticker-track span em{font-style:normal;color:var(--cyan);padding:0 18px}
+      .ticker-track span em.m{color:var(--magenta)}
+      @keyframes tick{to{transform:translateX(-50%)}}
+
+      /* ---------- Stats ---------- */
+      .stats{padding:74px 0 8px}
+      .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .stat{
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:30px 28px 26px;position:relative;overflow:hidden;
+      }
+      .stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--cyan),var(--magenta))}
+      .stat .num{font-family:"Anton",Impact,sans-serif;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;text-transform:uppercase}
+      .stat .num .plus{color:var(--magenta)}
+      .stat p{margin:10px 0 0;color:var(--muted);font-weight:600;font-size:.98rem}
+      .stat p b{color:var(--text)}
+      @media (max-width:820px){.stats-grid{grid-template-columns:1fr}}
+
+      /* ---------- Sections ---------- */
+      section.block{padding:88px 0 0}
+      .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 30px;margin-bottom:38px}
+      .sec-head h2{margin:0;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.3rem,6vw,4rem);line-height:.95}
+      .sec-head h2 .c{color:var(--cyan)}
+      .sec-head h2 .m{color:var(--magenta)}
+      .sec-head p{margin:0 0 6px;max-width:460px;color:var(--muted);font-weight:500}
+      .sec-head .spacer{flex:1}
+
+      /* Services */
+      .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .svc{
+        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+        padding:32px 30px;position:relative;overflow:hidden;
+      }
+      .svc .idx{
+        font-family:"Anton",Impact,sans-serif;font-size:3.4rem;line-height:1;
+        color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25);
+      }
+      .svc h3{margin:14px 0 10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:1.55rem;letter-spacing:.02em;line-height:1.05}
+      .svc p{margin:0;color:var(--muted);font-weight:500}
+      .svc ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+      .svc ul li{font-size:.82rem;font-weight:700;letter-spacing:.04em;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:#d9d9e0;background:rgba(255,255,255,.03)}
+      .svc.c1 h3{color:var(--cyan)} .svc.c2 h3{color:var(--magenta)}
+      @media (max-width:820px){.svc-grid{grid-template-columns:1fr}}
+
+      /* Portfolio */
+      .work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+      .work{
+        grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+        min-height:340px;border-radius:var(--radius);overflow:hidden;text-decoration:none;
+        border:1px solid var(--line);isolation:isolate;
+        transition:transform .22s ease,border-color .22s ease;
+      }
+      .work:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.35)}
+      .work.wide{grid-column:span 3}
+      .work .art{position:absolute;inset:0;z-index:-1;transition:transform .5s ease}
+      .work:hover .art{transform:scale(1.045)}
+      .art-a{background:radial-gradient(120% 130% at 15% 0%,#0e3a44 0%,#071018 55%),linear-gradient(140deg,#062a33,#050507)}
+      .art-b{background:radial-gradient(120% 130% at 85% 0%,#3d0a2e 0%,#12060f 55%),linear-gradient(140deg,#2a0a22,#050507)}
+      .art-c{background:radial-gradient(130% 120% at 50% -10%,#23204d 0%,#0a0918 58%),linear-gradient(150deg,#17143a,#050507)}
+      .art-d{background:radial-gradient(120% 130% at 10% 100%,#0a3540 0%,#060d10 55%),linear-gradient(160deg,#082730,#050507)}
+      .art-e{background:radial-gradient(120% 130% at 90% 100%,#40082f 0%,#10060d 55%),linear-gradient(160deg,#2c0a21,#050507)}
+      .art::after{
+        content:"";position:absolute;inset:0;
+        background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+        background-size:44px 44px;
+      }
+      .work .big{
+        position:absolute;top:16px;left:22px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;
+        font-size:clamp(2rem,4.6vw,3.2rem);line-height:.95;color:rgba(255,255,255,.13);max-width:85%;
+      }
+      .work .play{
+        position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;
+        border:1.5px solid rgba(255,255,255,.45);display:grid;place-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);
+      }
+      .work .play svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+      .work .body{
+        position:relative;padding:64px 24px 24px;
+        background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.92) 100%);
+      }
+      .work .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+      .tag{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+      .tag.cyan{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,229,255,.4)}
+      .tag.mag{background:var(--magenta-dim);color:#ff7ad9;border:1px solid rgba(255,46,196,.4)}
+      .tag.plain{background:rgba(255,255,255,.08);color:#e8e8ee;border:1px solid rgba(255,255,255,.2)}
+      .work h3{margin:0 0 6px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:1.5rem;line-height:1.05;letter-spacing:.015em}
+      .work p{margin:0;color:#c6c6cf;font-size:.95rem;font-weight:500;max-width:44ch}
+      .work .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:#fff}
+      .work .go svg{width:16px;height:16px;fill:currentColor;transition:transform .2s ease}
+      .work:hover .go svg{transform:translate(3px,-3px)}
+      .work:hover .go{color:var(--cyan)}
+      @media (max-width:980px){.work,.work.wide{grid-column:span 3}}
+      @media (max-width:620px){.work,.work.wide{grid-column:span 6;min-height:300px}}
+
+      /* Partners */
+      .partners{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .partner{
+        border-radius:var(--radius);padding:34px 30px;text-decoration:none;position:relative;overflow:hidden;
+        border:1px solid var(--line);background:var(--panel);
+        transition:transform .22s ease,border-color .22s ease;display:block;
+      }
+      .partner:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.35)}
+      .partner .k{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+      .partner.c .k{color:var(--cyan)} .partner.m .k{color:#ff7ad9}
+      .partner h3{margin:12px 0 8px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1}
+      .partner p{margin:0;color:var(--muted);font-weight:500;max-width:46ch}
+      .partner .go{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}
+      .partner .go svg{width:16px;height:16px;fill:currentColor}
+      .partner.c .go{color:var(--cyan)} .partner.m .go{color:#ff7ad9}
+      @media (max-width:820px){.partners{grid-template-columns:1fr}}
+
+      /* Process */
+      .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+      .step{border-top:2px solid var(--line);padding-top:22px;position:relative}
+      .step::before{content:"";position:absolute;top:-2px;left:0;width:52px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta))}
+      .step .n{font-family:"Anton",Impact,sans-serif;font-size:1rem;letter-spacing:.2em;color:var(--muted)}
+      .step h3{margin:10px 0 8px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:1.45rem}
+      .step p{margin:0;color:var(--muted);font-weight:500;font-size:.97rem}
+      @media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+      @media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+      /* FAQ */
+      .faq{max-width:860px}
+      details{
+        border:1px solid var(--line);border-radius:14px;background:var(--panel);
+        margin-bottom:12px;overflow:hidden;
+      }
+      summary{
+        cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;
+        padding:20px 22px;min-height:56px;font-weight:800;font-size:1.02rem;
+      }
+      summary::-webkit-details-marker{display:none}
+      summary .plus{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;color:var(--cyan);font-size:1.15rem;line-height:1}
+      details[open ] summary .plus{color:var(--magenta);transform:rotate(45deg)}
+      summary .plus{transition:transform .25s ease}
+      details .ans{padding:0 22px 22px;color:var(--muted);font-weight:500}
+      details .ans a{color:var(--cyan);font-weight:700}
+
+      /* Final CTA */
+      .final{
+        margin-top:96px;position:relative;overflow:hidden;border-block:1px solid var(--line);
+        background:
+          radial-gradient(800px 420px at 18% 110%,rgba(0,229,255,.16),transparent 60%),
+          radial-gradient(800px 420px at 84% -10%,rgba(255,46,196,.16),transparent 60%),
+          var(--bg2);
+        padding:84px 0 92px;text-align:center;
+      }
+      .final .logo-big{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:0 auto 26px;border:3px solid rgba(255,255,255,.2)}
+      .final h2{margin:0;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,8.5vw,6rem);line-height:.95}
+      .final h2 .grad{background:linear-gradient(90deg,var(--cyan),#7b5cff,var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+      .final p{margin:20px auto 0;max-width:560px;color:var(--muted);font-weight:500;font-size:1.05rem}
+      .final p b{color:#fff}
+      .final .btn{margin-top:34px;min-height:58px;padding:16px 38px;font-size:1.08rem}
+      .final .cta-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+      .final .cta-row .btn{margin-top:34px}
+      .final .handle{margin-top:18px;font-weight:800;letter-spacing:.06em;color:var(--cyan)}
+      .final .email-line{margin-top:8px;font-weight:700;color:var(--muted)}
+      .final .email-line a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+      .final .email-line a:hover{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+      footer{padding:34px 0 110px}
+      .foot-in{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600}
+      .foot-in a{color:var(--text);text-decoration:none;font-weight:800}
+      .foot-in a:hover{color:var(--cyan)}
+
+      /* Mobile sticky CTA */
+      .mobile-cta{
+        display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;
+        padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        background:rgba(5,5,7,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+      }
+      .mobile-cta .btn{width:100%;min-height:52px}
+      .mobile-cta .proof{text-align:center;font-size:.78rem;color:var(--muted);font-weight:700;margin-top:7px}
+      .mobile-cta .proof b{color:#fff}
+      @media (max-width:700px){.mobile-cta{display:block}footer{padding-bottom:150px}}
+
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .ticker-track{animation:none}
+        .rec i{animation:none}
+        .work,.partner,.btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <header id="header">
+      <div class="wrap header-in">
+        <a class="brand" href="#topo" aria-label="Framecorp Studio — início">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/7QCEUGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAGgcAigAYkZCTUQwYTAwMGFlMDAxMDAwMDQ5MDMwMDAwMDcwNTAwMDA0NjA3MDAwMDlkMDgwMDAwMDYwYzAwMDA1YzEwMDAwMGI1MTAwMDAwMmQxMjAwMDBmMDEyMDAwMGFhMTYwMDAwAP/bAIQABQYGCwgLCwsLCw0LCwsNDg4NDQ4ODw0ODg4NDxAQEBEREBAQEA8TEhMPEBETFBQTERMWFhYTFhUVFhkWGRYWEgEFBQUKBwoICQkICwgKCAsKCgkJCgoMCQoJCgkMDQsKCwsKCw0MCwsICwsMDAwNDQwMDQoLCg0MDQ0MExQTExOc/8IAEQgAlgCWAwEiAAIRAQMRAf/EAKsAAQABBQEBAAAAAAAAAAAAAAAHAgMEBQYBCBAAAgICAQMBCAMAAAAAAAAAAgMBBAAFExESFBAGFSAhIzAyYCIxMxEAAQIEAwMIBwMLBQAAAAAAAQIRAAMSITFBUSJhcQQTMkKBkaGxICNSYsHR8DCS4QUQQENgcoKiwuLxJFCTstISAAIBAwMDBAIDAQEAAAAAAAERIQAxQVFhcYGRoRCxwfDR8SAw4UBg/9oADAMBAAIBAwEAAAGGAAAAAAAAAJnhiZyGAAAAAAAAAJnhiZyGM2nrac7Fqt73C6jj9PL3O5/LcE98YQAAAHvgJnhiZyMtlV1FO07HtuGxr2J0PMbjmLyIbMo128CKvet3ZwXQTrx9y7CdP0FpqKIct/THP+eQDVOO4e/OkzxrJVuunPhPeXLU96XefPt3M+geY6e6r85XadJ5Tx+fr/Llze8Tl5lFjiZBjOTfa+DkWGJ3ec3lX9VXkcxs4hl6xiQxtdVcsWZ3hLd8zkX5VkD53kWuqOpaizvKKOF7a5g0Wu15XLXL/UxX0eOt7bBj+x5V1PVxv0ddfCTPDEz4dmGAAOn5hXV1HZxh1t2xvMDS003ex1Oi9N/q7mirtYOEY1d7JwFVaZ4YmenyGAAe+AyMc898HoHvgAAJnhiZyGAAAAAAAAAJnhiZyGEziGEziGEziGEziGEziGEziGEziGEziGEziGJnD//aAAgBAQABBQL9NUqTyK4RhVxnDqzH31L75+S4VEzi1kzPdj5y3rTD71T+yEmHS1IBhNBeFtVRlq6DhZPUojr6dOuCkiydaUB2T1kZjAUR4QSM509KVI24FdldgMbYxg1k4q00ht69p5X1wkjTVxbl2sUHr6oizxkVs2d3lGvrwSOzoREpopTCaEQy5r47D1osC3X451NsVxs7kMFBG2srVKTEr5kWHBTVWWKA1aJQ+9X5T2I/K5Q8qaNQIt7m1LG1/rSzYcj9SXNWdx65XE2Z2phzAyRyqzqVixFevYuMsSLYrA6gLHWdstRt7ozU3gJVJ3OrZG1itTSbXLYUz8jX0/Gx9I4fVjghDBvL2VltVRskvSr+e3cHjp/Lc2+8a13vQwv5+9+VHjNzWWPEhWzhaX3bTcLbz0tbFrDD2hnpQvmyzVtSuxvbHd6jPSbT4MInpjXSzPwpqT3YiqMrqUqr2WFBxjSEMDXJaZqr1xuKhbbAQMrbK8rz1Pdf7/FNyZUH1FUmxXEdkqbFG2jhHaJKI28ya9kvt7yYbj7pwC7Zc6WT8a2yGRAtyXgOeYOedk3umKfyZYfJfdFkx+sf/9oACAEDAQE/Af0TkPIVcpUQNlKdqYs4ITrx0GcI/JPJearmAyauitcxlNqU9BzpTHLZEqUr1U8Tk6sQ3HLtFtw+w5Jyvm5E+WFMpSpbDVq6uzB4Nc4uSVkZ6DjgE+EGUwOClYJQkhRUTvenDe5LACK1FIUEWUqkFRa4xcXUO68TJhQ6WeYCxSLixZ3boZglnDRK5PMW6lq5qWH2kh3beoatZs7mJYmKBVQAACRi6gm6qbM4F2J7YSJhBUycmRd2OdV8Mw2cETQzy0h9V2yt0bEP1mG+BwYixBxBGI+rQpakJUwB0PHd+O+KAuWkzjZyqhFqlMH90IGWOJ2YlzClKVMwYzJKX2asBU2LUsN8cyWTKNqihWLqd9BhU93uWeObFVTdL/TueuNoOf3UsM+rE8ilKSSpawlhkhCVl+8jMCJ8z1xSCWCGSBkm1+BRVxcxPmlU0oT1Cpe5KWASODBx2xSX5uoJI53nFXJfNQOjAgDI4xOpUokYWHGkBL8WELTUCNQ0T2KJaAKWRgThU5bsduyOcBmcnQ2zSxbKhNam3VVY5GE8p9YVgVF3c9Uu4bVXg3ZAqdJKgaTUzEPu6WcGerq0oJeo0uok6KJ2RlbLODPUhLJCWZlMGWrXaJNtwYNEvlFSRSAkKaq11AHP5CxLRLmkzOUqx2KhxWqk94PoIVSaswCB/EGPhCGRsqLAqJScg+W7XfFaNV/8f90VJ0X90D+poUsKFKXqNi/VGfHd4QlNIAGUBTPvx3t6JD43/S//2gAIAQIBAT8B/RFrEsObv0U+0f8AzB5ZMqYMrUBAb59sSjzg6NCtHseGh4/YTJVSpT5BT7sxCJOSR3fEwmVk4qNgAXv2W/GDLzJsSd+nzgySCRpnEuSDkab7RsLaeUCU7sdWtY049wgSwQb4eX4RzQ9pn3Z79IUmkscoBBMA22iwKiQkDaJ8gPEaQldOOF1I4g56s3fDHom1bHG7ndlYix0gZaA82H6wLj+UNBskakWyYAnPEl4mG6tGZH7rfFLmJqiXGSSaeHyAHjF3psFCuo+ZtkwZu+Fzr2DgMA+NrQksRE4gUAdUeZf8IDLUPZSB81eLwFsqs5lxq+v+YStIaxO4/QjnxknHE5341N2NAmPspFBOeZ3PiOyx0gTGNJAA6zDEfLdYQFPzi89r+Yt8T6CFlOGdu+0Ac612Ijm0+34fjFCPbP3f7oZKNoF9OMEwFkAjI/7B/9oACAEBAQY/Av2N3ax87+TDzjDut5uPKLX3YH64P9u3fHD67/8AAioxsIKuA+OEdEDiofCHUGOoYgn4E+P2x4f1CAhId4BmesVp1R2Z9sYgboYbR3X8niYOiyDi4O7H3mg8fQw+EVksNaS3z8IZrxcNGyCYYhj6GyHJBtuwcnjFUxNNVkmzO8eq6Ptno9mavKPXLM5WmX3Rbzh5HJmRlgn5QZ01j7qTcduEKmhiztUMWx4QsG1ntx+EN1qqTv0P1pCEzP1nEOG1tjFauyq7cIQhGEzv0iqcQHydh26nwiWEYTFMxwB3HKBXSTvw7BlExKyQCKkUmzZwZkopmU3ux8RAKTikWVtA/W6MGuxGh+sIy2m3YBiOOfbFFnLMMcxc7odtpYLAWAGEVTlVHPIfMwRJ2Qs23B8u7COZQozJirXvcxLkHFST2nOJwOAGzvvEmYjCYyVcD+ES5iLqlTBh5QKlMgaY8IISakyg48ooeybRIruJcuvip2HzhZWdmlSU90JfEVJeFC5VMzyjkpRYBCazk2kL02e+8WzjawF7W4m2geKpYsAKeEXMcnTkWT4fOJc1rpN99reMAU1EsH7YWrqiXbjn8IIWQ8snuyjlGoWSPAjxEcnKHqWMBrnBUvri7m75QoAG5cWh5i9qZs0nLOChjj38IlyesQpR3QuVM6SbH4GJSRYsx7Pz9ivKEhJd8PKB2+USQA1goQFdboni0EnWFDrBIG8kx0FDwhdaVALGhZ4lhKKl3DZ23RhSxcBwMIS0upbbQ9kw5dJQbDRougVaxWbulQ4Wf4QVje41EBPsk+XoS0jqBvGH0gPlCv3k/wDQQ6rJGJ+s9IE2YTLlHopQHWd5LQUCdMN9lOFgMSWhc2QqYkS1BF1dI5wvn1LWESkrUAWuom2uUcmWgK5uaVOhXu/CK5qVL51R5qUCWSh8Y5q6gUgpzIHsm47L2jZwi0dh8oPAenzeTv2s3wg2wBbV9n6MCrlrJH6tKauy4ibO6HqiEe8rfvjmp9WzM5wN1t0TlTQVGaoer91HRv5wpaks0tSJSU4JJaJfOyK5kkMgvbc4hU+Z0jgMMP6QPzvDm5+xCiM0lRfFIBB/HfDc2i3uv41B46KfuD5xp/Cj5Rs4cB8aj4xfJt6rF24HwhsdT/jfnn9rY/sx/9oACAEBAgE/If8AxpGIC9yduScDNXEPkfAvJTDgdz+RO/KvjxDxY9X94k5C5XQ+TgDJqWghhdazksnAwX1RMgafcVFbiwd8O9L2mgR9yO7q5PgEwYFIhahFv/cS4h7Fp4xaN/xqaCEj6L5IaCgCIAwx0FGG7EnZ1EfIggGAiaAbC1px1I9zRLA/QFABmixAMK5MByShTctZ5JXVGpDiBIQm3FGUQtCFWCW6Dp2QMEI+hIYv6GiYhQABXCwwEkqyqIFcCQyJBhgQ702AAZsHzXC3GlCXrv2R3tQEIQSJcMEBw6UHcVJCdRcOyI96UiahzDMHAARhk0baIXBElBNyAsLSTRyjHqHvBgnkb0d6WSChgAQgWl1pQYRdkXQE/FDfbzTRlANdNSRT6iZiCdQnWwwKAcCIJywRNzov2QWgrqA1dAedTUrqigROeoYgxNKkbGLLCD0MbUV+SUJUQ2QbPhTPVEyvDyDculxUjIIrIYz0wlgyGFK4EaSCuQMCCm5NQYsSIFBgQK8zIj9s9KBaSESUBCQwMAosMBmYwdNELc3l6Y8D95XFBkImFACS4Yp0JzNZuhs2oZAIquuPkutT+kq5HQnNGGSmWiYDRXNF4EDQH3r+qMvpHsPHgDqVCRAjNyg+aITMYS0a9l2oA9cWTYliMC8DvT+9LSHuJwKOtZOI/wBUzZC4QQeQWDQp6BABkIADLQ3DoSEiheDF9taluXj7+qORAZttfg6VN7oNukoB4IjYod6ZMZnGXwoAYPgG5IkkN5Io54KNWhAIoKmYjyoLBu6GOAEIXnCYxd7UTeqARg6KjpAUkyAAiHd4aA3MrSoWE9xP7irfJkdXuV0qWY51Py60Qlj/ABTf6oyzzydfRLo/No4VBYZA+u1GA7KdSQHmmpc6GnsKfQ9gwvsGNlTWBD9niiYoAFTygKG680Am4Ox8oHSiA34mIsytCe1FFcDEpJuAN5VGAUADoLgsSLRNDzQ8nAWgsiZcUInBTYYnb496uuEcPcUVBiEx9sVFVOgBcdpFSFdykXdj1QHQg0NlAwbsjHQ9LUcwFyBHSpQJRB4AxQJLBRj5H5KlukIsPZsMk6UUph7/AEjK/VAVxOEkQCSEuwIBihWwI52Cso5p6xjYC90ahNCLHFkASbtslfTWggVJArARd0QueTRerQ0UklLAESSHUm9bgd2LkMOUUxJ5ImjxJEPTr8E96mdfKVeK+P5vVRbkDRndDNEiSLiMgBkFcF3CMFRSwJEhqQJlOgobgk8JgRTL2FAxCUXEXfLXNRWfwQgQ2r3YpbCE3gWBJ2AAoJ6EiCA8BDBmaaNEMx0jqRC3gXNAeLIDS22BoMBehRB9cGmJJLk3P9BiDD1R6ESCsikwGZgGAUESNUtxS0wIIYwVlktWFitQx1n8CPBoECwBuH2+OaIoBBYAC4IdWgRvJI2Ra5IJkTErlKmDs4EiblIBulAf2waM8HUaHiiX/wCX/9oADAMBAgICAwIAABDzzzzzzzzyjzzzzzzzzyiJmHTzzzxyguvjoR/R3aDh1qnYlomCu92KO5lF1Kjzyyqpp1/2jzxy7zxzzyjzzzzzzzzyjDDDDDDDDCD/2gAIAQMCAT8Q/wCQiCeCrZaoCiSBwCaTgGR2Bizp6UNADfcDeGqD+gPABzBOoRDU05AySLG8Xsqwt8DCwIMymwFNFBGORhIhiJsN6OSyJEFxGB2YDpei4MEzGBu2CzAA0AC9IwJCQGs4ASNSFZezJCYCoARFD6oogMikoYEC8khKKsQmiJbIw3ZkRMMEJgkrgkTUWO5i5Q1UOThTSL4swsWTBcUNErfbptgQGCaQouMSWDkpIQKH2ThJQvuzwqKHBACNLzmA5GYqdxK21weBLZeyaljEcYIriLqSzWmEGLaZBww6ipkwcYKIW4D3p/kgGJXRC29xzTgwTMJTBV1HFINWQCmCsZsGsVBkTiR7KDBGrSACGHLkQ4GVcdDahZYyQWjNadAzMgzzSkuXMwgwYZhXAKR1ojBkMArur+CMAHMcCL5htcVzRQizcnyU/JuIdIQcVvH1S3lUYUCn5guUa6qBYAIUQBEREJCQBOg8T/EIIAGhDH/X/9oACAECAgE/EP8AkHJxIV/eAG56DWsE36d8lFk+68ti7+j/AFTB7s+iR5WJ8vlZQKmxZAiwyPs+KMa14ZGFq6M3Ln7ga5HFB5GR1BDrJRoezF8iBoV8zalJ4Aabh1O00c170a7EyJVh97+8rNVfYo+RF3ohVV+nBJUxQ30j6F59ajaAECNJCgTBoQaIUCvvBmpjv8udAoQLwDx8vVnAyJAPqI6+ga+6IP4JqUgZB2EvBP8AHae9hmUAJ1B/EFWK/wCv/9oACAEBAgE/EP8Axq3ZIjoAAkqAzwZClJbp2F9jUGNyOxRkb67cgJ8tYj+6yCEGDsJISMgAo24JTXPgdnUBrugfIcCzFX/X5p7Bob533B4kFXKO9XfuzGFRCK/t+pTjxR+hwTo1wMiWq50Psho1ANEFBMNLA8V1yB7RRjKbS7N4UCb/ANoogiFoA/b0MAglgAyegr/ODbycXOK0UiA9kcmVqM9GBOyRydb6URdiqe6oHAcmwoom4Tka8b+gAEkBYxfj0NBnw2wjMal9Sv1RmUkOQlYcN+Mi9EMCNg5yNrYaT8R5Gw0dxr2aKD3HvFBjNvst8AgC5ulvlDBC8NSjOOQUSAeLud7AEXnzhLY9TT8gIsBBljR+z4SAVQfIQZiQFnBvRK0Hd4lNeZ7092+7mgOeFScjjE3iOuVN3PrCaT6HGxVCDkxNBcBlJXh0EDAHm1xf29eREBDfaNKeClG2oOyR2YVkmz2YlRTpWI7JVL9Bej5JWR8movn4gMrs+4qKtdv2g6lfdPXLoVXiNuOViXBLo9g5JqpChEWTdfXHoYhA6jaL1P4yrPYMTaUMJ2/DwZsuaj6tGLB7lSKUHFaaPwcJ7JJYYooPRk/BFIwD8AjwK0k0oXGeRML7xsod3MwgHXwGplCPFySgHcT1FhWHcUehkA5a9qCHBlFESKKbdhVolP1X2tdivEVFAFkmShgG4jsQmaFkyfOKqDA6+wDb2T2UCW3AC/29ZgoUPo/T43io7CbgNaOaTJlcmX1AQPSE+BzTwrwz+b7q2yD6gSFSMe+KPZDWm1l+1BqpHhZNXo2pztedmFo0IUEdZ5B1bKt+iAnpFIjj/twEkeldMz8cAtxTHEqyT0EIFoKmECzD+mtFsYFPso648sPKhhPKkm6DvRWTMMbhPD1v03BrBEyJa9zREbyATFAoxxtMH+4Aq+MXTCGs9+y+CCGAcq7Zdi+32fSAgSyQcJ54WxKqT8cmF2IKnchs8PD7xTkLAxWi6Q2K6YWeasJgOjBEVgEZORsIFxA0cJkEWBCkU+mf5VH0Sen+f5xssb9In4ArYFdQo5KM6D7e/UBB368i2xof2hrjwwZ83AVE/KtcSP8AQtrB4+TgNABMJ8yxzOwSrO+jeXyzOkwvAR7g6DCgPS4AGOgHwGtHUH4OvJP9A+yIkAtBrWxnMU774BKmmu0oLXEn70Ql1dphfYOahAkf0PB0QCX5rn54RapDLTyaUTQZG2Qtavg5Bi39oFgGljyD5ENEIklkySZJJ/8AL//Z" alt="Logótipo Framecorp Studio" width="46" height="46" />
+          <span class="brand-name">Framecorp<small>Studio</small></span>
+        </a>
+        <nav class="main" aria-label="Navegação principal">
+          <a class="link" href="#servicos">Serviços</a>
+          <a class="link" href="#trabalho">Trabalho</a>
+          <a class="link" href="#processo">Processo</a>
+          <a class="link" href="#faq">FAQ</a>
+          <a class="btn btn-primary" href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">Pedir orçamento</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-top">
+            <span class="rec"><i></i> Rec — em produção</span>
+            <span class="hero-loc">Estúdio de conteúdo · <b>Portugal</b></span>
+          </div>
+          <h1 class="hero-title">
+            <span class="row fill">Frame</span>
+            <span class="row"><span class="stroke">Corp</span> <span class="grad">Studio</span></span>
+          </h1>
+          <p class="hero-sub">
+            <strong>Fotografia, produção e edição de vídeo e gestão de redes sociais.</strong>
+            Conteúdo para marcas, criadores e influenciadores — do primeiro frame à publicação.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">Falar com o estúdio</a>
+            <a class="btn btn-ghost" href="#trabalho">Ver o trabalho</a>
+          </div>
+          <p class="hero-proof">
+            <span class="stars">Prova real</span>
+            <span><b>+800 mil visualizações</b> alcançadas desde a criação do estúdio, com clientes e parceiros.</span>
+          </p>
+        </div>
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track" id="tickerTrack">
+            <span>Fotografia <em>●</em> Produção de vídeo <em class="m">●</em> Edição <em>●</em> Redes sociais <em class="m">●</em> Marcas <em>●</em> Criadores <em class="m">●</em> Desporto <em>●</em></span>
+            <span>Fotografia <em>●</em> Produção de vídeo <em class="m">●</em> Edição <em>●</em> Redes sociais <em class="m">●</em> Marcas <em>●</em> Criadores <em class="m">●</em> Desporto <em>●</em></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats" aria-label="Números do estúdio">
+        <div class="wrap stats-grid">
+          <div class="stat rv">
+            <div class="num">800 mil<span class="plus">+</span></div>
+            <p><b>Visualizações alcançadas</b> desde a criação do estúdio, com clientes e parceiros.</p>
+          </div>
+          <div class="stat rv">
+            <div class="num">55</div>
+            <p><b>Publicações</b> de fotografia e vídeo no perfil oficial do estúdio.</p>
+          </div>
+          <div class="stat rv">
+            <div class="num">2</div>
+            <p><b>Parcerias públicas</b> — Estrelas Brigantinas (basquetebol) e DoisCliques (agência digital).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="block" id="servicos">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>O que o estúdio <span class="c">faz</span></h2>
+            <span class="spacer"></span>
+            <p>Quatro frentes, um objetivo: conteúdo que as pessoas param para ver.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="svc c1 rv">
+              <div class="idx">01</div>
+              <h3>Fotografia</h3>
+              <p>Registo fotográfico de eventos, jogos, treinos e sessões para marcas — imagens pensadas para publicar, não para ficar na gaveta.</p>
+              <ul><li>Eventos</li><li>Desporto</li><li>Marcas</li><li>Sessões</li></ul>
+            </article>
+            <article class="svc c2 rv">
+              <div class="idx">02</div>
+              <h3>Produção &amp; Edição de Vídeo</h3>
+              <p>Da captação à montagem final: reels, recaps e vídeos com ritmo, feitos para as plataformas onde o público está.</p>
+              <ul><li>Reels</li><li>Recaps</li><li>Cobertura de jogos</li><li>Montagem</li></ul>
+            </article>
+            <article class="svc c1 rv">
+              <div class="idx">03</div>
+              <h3>Gestão de Redes Sociais</h3>
+              <p>Presença consistente e com identidade: o perfil tratado como um canal, não como um álbum de fotografias soltas.</p>
+              <ul><li>Instagram</li><li>Conteúdo recorrente</li><li>Identidade visual</li></ul>
+            </article>
+            <article class="svc c2 rv">
+              <div class="idx">04</div>
+              <h3>Conteúdo para Marcas &amp; Criadores</h3>
+              <p>Conteúdo feito à medida de marcas, criadores e influenciadores — pensado para a audiência de cada um, não copiado de um modelo.</p>
+              <ul><li>Marcas</li><li>Criadores</li><li>Influenciadores</li><li>Parcerias</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section class="block" id="trabalho">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>Trabalho <span class="m">real</span></h2>
+            <span class="spacer"></span>
+            <p>Publicações do perfil oficial do estúdio. Toca num cartão para abrir no Instagram.</p>
+          </div>
+          <div class="work-grid">
+
+            <a class="work wide rv" href="https://www.instagram.com/p/DhKyENJFcCQ/" target="_blank" rel="noopener">
+              <div class="art art-c"></div>
+              <div class="big">800 mil<br />views</div>
+              <div class="body">
+                <div class="tags"><span class="tag mag">Marco do estúdio</span><span class="tag plain">20 dez 2026</span></div>
+                <h3>Recap — +800 mil visualizações</h3>
+                <p>O balanço publicado pelo estúdio: mais de 800 mil visualizações desde a criação, com clientes e parceiros — e 2027 apontado como ano de viragem.</p>
+                <span class="go">Abrir no Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work wide rv" href="https://www.instagram.com/p/DgAleAxsmSL/" target="_blank" rel="noopener">
+              <div class="art art-a"></div>
+              <div class="big">Estrelas<br />Brigantinas</div>
+              <div class="body">
+                <div class="tags"><span class="tag cyan">Parceria</span><span class="tag plain">Basquetebol · Bragança</span><span class="tag plain">21 nov 2026</span></div>
+                <h3>Parceria Estrelas Brigantinas</h3>
+                <p>Publicação oficial de parceria com o clube de basquetebol de Bragança — os dois logótipos, lado a lado.</p>
+                <span class="go">Abrir no Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/reel/DgH11h8sp5P/" target="_blank" rel="noopener">
+              <div class="art art-d"></div>
+              <div class="big">Reel 01</div>
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <div class="body">
+                <div class="tags"><span class="tag cyan">Reel</span><span class="tag plain">Cobertura</span></div>
+                <h3>Cobertura desportiva</h3>
+                <p>Vídeo de cobertura publicado pelo estúdio — jogos e treinos, em campo e no pavilhão.</p>
+                <span class="go">Ver o reel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/reel/DfpGcKaMR3h/" target="_blank" rel="noopener">
+              <div class="art art-e"></div>
+              <div class="big">Reel 02</div>
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <div class="body">
+                <div class="tags"><span class="tag mag">Reel</span><span class="tag plain">Cobertura</span></div>
+                <h3>Cobertura desportiva</h3>
+                <p>Vídeo de cobertura publicado pelo estúdio — o ritmo do jogo, editado para o feed.</p>
+                <span class="go">Ver o reel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/reel/DfYKEAuNo3m/" target="_blank" rel="noopener">
+              <div class="art art-d"></div>
+              <div class="big">Reel 03</div>
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <div class="body">
+                <div class="tags"><span class="tag cyan">Reel</span><span class="tag plain">Cobertura</span></div>
+                <h3>Cobertura desportiva</h3>
+                <p>Vídeo de cobertura publicado pelo estúdio — futebol e basquetebol, da bancada ao relvado.</p>
+                <span class="go">Ver o reel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/reel/Deb1KYpqRBf/" target="_blank" rel="noopener">
+              <div class="art art-e"></div>
+              <div class="big">Reel 04</div>
+              <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+              <div class="body">
+                <div class="tags"><span class="tag mag">Reel</span><span class="tag plain">Cobertura</span></div>
+                <h3>Cobertura desportiva</h3>
+                <p>Vídeo de cobertura publicado pelo estúdio — os melhores momentos, prontos a partilhar.</p>
+                <span class="go">Ver o reel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/p/DfYUOBFIbzh/" target="_blank" rel="noopener">
+              <div class="art art-b"></div>
+              <div class="big">Dois<br />Cliques</div>
+              <div class="body">
+                <div class="tags"><span class="tag mag">Colaboração</span><span class="tag plain">5 nov 2026</span></div>
+                <h3>Colaboração DoisCliques</h3>
+                <p>Publicação co-autorada com a DoisCliques, agência digital — trabalho de estúdio, em parceria.</p>
+                <span class="go">Abrir no Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+            <a class="work rv" href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">
+              <div class="art art-c"></div>
+              <div class="big">O teu<br />projeto</div>
+              <div class="body">
+                <div class="tags"><span class="tag cyan">Próximo</span></div>
+                <h3>O próximo frame é teu</h3>
+                <p>Marca, clube ou criador — conta a ideia ao estúdio e recebe uma proposta.</p>
+                <span class="go">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PARTNERS -->
+      <section class="block" id="parcerias">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>Parcerias <span class="c">públicas</span></h2>
+            <span class="spacer"></span>
+            <p>Colaborações anunciadas pelo próprio estúdio no perfil oficial.</p>
+          </div>
+          <div class="partners">
+            <a class="partner c rv" href="https://www.instagram.com/p/DgAleAxsmSL/" target="_blank" rel="noopener">
+              <span class="k">Parceria · Desporto</span>
+              <h3>Estrelas Brigantinas</h3>
+              <p>Clube de basquetebol de Bragança. A parceria foi anunciada a 21 de novembro de 2026, com os logótipos dos dois projetos lado a lado.</p>
+              <span class="go">Ver a publicação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="partner m rv" href="https://www.instagram.com/p/DfYUOBFIbzh/" target="_blank" rel="noopener">
+              <span class="k">Colaboração · Agência digital</span>
+              <h3>DoisCliques</h3>
+              <p>Agência digital. Publicação co-autorada com o estúdio a 5 de novembro de 2026 — produção de conteúdo em colaboração.</p>
+              <span class="go">Ver a publicação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section class="block" id="processo">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>Como <span class="m">trabalha</span></h2>
+            <span class="spacer"></span>
+            <p>Um processo simples, do primeiro contacto à entrega final.</p>
+          </div>
+          <div class="steps">
+            <div class="step rv">
+              <div class="n">PASSO 01</div>
+              <h3>Briefing</h3>
+              <p>A conversa inicial: o que é para criar, para quem e onde vai ser publicado. É aqui que se define o rumo do projeto.</p>
+            </div>
+            <div class="step rv">
+              <div class="n">PASSO 02</div>
+              <h3>Produção</h3>
+              <p>O dia de captação — fotografia e vídeo no local, com o plano fechado no briefing.</p>
+            </div>
+            <div class="step rv">
+              <div class="n">PASSO 03</div>
+              <h3>Edição</h3>
+              <p>Seleção, montagem e tratamento. O material bruto transforma-se em conteúdo pronto para o feed.</p>
+            </div>
+            <div class="step rv">
+              <div class="n">PASSO 04</div>
+              <h3>Entrega</h3>
+              <p>Ficheiros finais prontos a publicar — e, quando faz parte do projeto, a gestão da publicação nas redes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>Perguntas <span class="c">frequentes</span></h2>
+          </div>
+          <div class="faq">
+            <details class="rv">
+              <summary>Como peço um orçamento?<span class="plus">+</span></summary>
+              <div class="ans">Podes contactar o estúdio pelo Instagram — envia mensagem para <a href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">@studioframecorp</a> — ou por email para <a href="mailto:studiosframecorp@gmail.com">studiosframecorp@gmail.com</a>, com a tua ideia: o que queres criar, para quando e onde vai ser publicado. É a partir dessa conversa que sai a proposta.</div>
+            </details>
+            <details class="rv">
+              <summary>Que serviços faz o estúdio?<span class="plus">+</span></summary>
+              <div class="ans">Fotografia, produção e edição de vídeo e gestão de redes sociais — conteúdo para marcas, criadores e influenciadores, tal como consta da apresentação oficial do estúdio.</div>
+            </details>
+            <details class="rv">
+              <summary>Fazem cobertura de eventos desportivos?<span class="plus">+</span></summary>
+              <div class="ans">Sim — o trabalho visível no perfil inclui cobertura de futebol e basquetebol, com reels e fotografias de jogos e treinos, e uma parceria pública com as Estrelas Brigantinas, clube de basquetebol de Bragança.</div>
+            </details>
+            <details class="rv">
+              <summary>Quanto custa um projeto?<span class="plus">+</span></summary>
+              <div class="ans">O estúdio não publica uma tabela de preços: cada projeto é orçamentado depois do briefing, consoante o tipo de conteúdo e o trabalho envolvido. Fala com o estúdio no Instagram e recebe a proposta para o teu caso.</div>
+            </details>
+            <details class="rv">
+              <summary>Trabalham com marcas e criadores?<span class="plus">+</span></summary>
+              <div class="ans">Sim — é o foco declarado do estúdio: conteúdo para marcas, criadores e influenciadores, incluindo colaborações como a publicação co-autorada com a agência digital DoisCliques.</div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="final">
+        <div class="wrap">
+          <img class="logo-big" src="data:image/jpeg;base64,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" alt="Logótipo Framecorp Studio" width="104" height="104" />
+          <h2>Vamos criar<br /><span class="grad">o próximo frame?</span></h2>
+          <p>Conta a tua ideia ao estúdio. <b>+800 mil visualizações</b> já ficaram para trás — o próximo projeto pode ser o teu.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">Pedir orçamento no Instagram</a>
+            <a class="btn btn-ghost" href="mailto:studiosframecorp@gmail.com">Enviar email</a>
+          </div>
+          <div class="handle">@studioframecorp</div>
+          <div class="email-line">Email: <a href="mailto:studiosframecorp@gmail.com">studiosframecorp@gmail.com</a></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span>© 2026 FRAMECORP STUDIO — Fotografia · Vídeo · Redes Sociais</span>
+        <span>Contacto: <a href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">Instagram @studioframecorp</a> · <a href="mailto:studiosframecorp@gmail.com">studiosframecorp@gmail.com</a></span>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <a class="btn btn-primary" href="https://www.instagram.com/studioframecorp" target="_blank" rel="noopener">Pedir orçamento</a>
+      <div class="proof"><b>+800 mil visualizações</b> alcançadas pelo estúdio</div>
+    </div>
+
+    <script>
+      (function () {
+        var header = document.getElementById('header');
+        function onScroll() {
+          if (window.scrollY > 24) header.classList.add('scrolled');
+          else header.classList.remove('scrolled');
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
